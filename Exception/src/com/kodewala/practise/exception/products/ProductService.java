@@ -1,5 +1,7 @@
 package com.kodewala.practise.exception.products;
 
+
+
 public class ProductService {
 
 	public void purchaseProduct(int quantity, int stock) {
