@@ -22,8 +22,8 @@ public class Patient implements Comparable<Patient> {
 		return patientId;
 	}
 	public void setPatientId(int patientId) {
-		if(priority < 1 || priority > 3) {
-		    throw new IllegalArgumentException("Priority must be between 1 and 3");
+		if(patientId <= 0) {
+			throw new IllegalArgumentException("Patient Id canot be negative");
 		}
 		this.patientId = patientId;
 	}
@@ -41,8 +41,8 @@ public class Patient implements Comparable<Patient> {
 		return priority;
 	}
 	public void setPriority(int priority) {
-		if(priority <= 0) {
-			throw new IllegalArgumentException("Priortiy Can't be Zero or Negative...");
+		if(priority < 1 || priority > 3) {
+		    throw new IllegalArgumentException("Priority must be between 1 and 3");
 		}
 		this.priority = priority;
 	}
