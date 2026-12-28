@@ -12,7 +12,7 @@ public class Driver {
 		map.put("LG1234", 10000);
 		map.put("SonyExperia", 200000);
 		map.put("SamsungS26", 180000);
-		
+		 
 		
 		//Things will be done one by one
 		Map <String, Integer> map2 = Collections.synchronizedMap(map);

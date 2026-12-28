@@ -1,5 +1,7 @@
 package com.kodewala.ecommerce.repository;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -7,9 +9,11 @@ import java.util.List;
 import com.kodewala.ecommerce.exception.ProductAlreadyExistsException;
 import com.kodewala.ecommerce.exception.ProductNotFoundException;
 import com.kodewala.ecommerce.model.Product;
+import com.kodewala.ecommerce.util.SerializationUtil;
 
 public class ProductRepository {
 
+	private static final String FILE_PATH = "data/products.dat";
 	private final List<Product>  products = new ArrayList<>();
 	
 	public void addProduct(Product product) {
@@ -74,7 +78,44 @@ public class ProductRepository {
 		return Collections.unmodifiableList(existingProducts);
 	}
 	
+	public void saveProducts() {
+	    try {
+	        File directory = new File("data");
+	        if (!directory.exists()) {
+	            directory.mkdirs();
+	        }
+
+	        SerializationUtil.saveObject(products, FILE_PATH);
+
+	    } catch (IOException e) {
+	        throw new RuntimeException("Unable to save products!", e);
+	    }
+	}
 	
 	
+	@SuppressWarnings("unchecked")
+	public void loadProducts() {
+
+	    File file = new File(FILE_PATH);
+
+	    if (!file.exists()) {
+	        return;
+	    }
+
+	    try {
+	        List<Product> savedProducts =
+	                (List<Product>) SerializationUtil.readObject(FILE_PATH);
+	        
+	        if (savedProducts == null) {
+	            throw new IOException("Saved product data is empty!");
+	        }
+
+	        products.clear();
+	        products.addAll(savedProducts);
+
+	    } catch (IOException | ClassNotFoundException e) {
+	        throw new RuntimeException("Unable to load products!", e);
+	    }
+	}
 
 }

@@ -1,5 +1,6 @@
 package com.kodewala.ecommerce.model;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -7,8 +8,9 @@ import java.util.List;
 
 import com.kodewala.ecommerce.enums.OrderStatus;
 
-public class Order {
+public class Order implements Serializable{
 
+	private static final long serialVersionUID = 1L;
 	private final int orderId;
 	private final int customerId;
 	private final List<CartItem> items;

@@ -77,6 +77,7 @@ public class CartService {
 			);
 	   
 	   cart.addItem(cartItem);
+	   customerRepo.saveCustomers();
 	}
 	
 	
@@ -93,6 +94,7 @@ public class CartService {
 		  Cart cart = customer.getCart();
 		  
 		  cart.removeItem(productId);
+		  customerRepo.saveCustomers();
 		
 	}
 	
@@ -123,6 +125,7 @@ public class CartService {
 		Cart cart = customer.getCart();
 		
 		cart.clearCart();
+		customerRepo.saveCustomers();
 	}
 	
 	

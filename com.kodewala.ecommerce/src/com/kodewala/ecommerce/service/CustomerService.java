@@ -30,6 +30,7 @@ public class CustomerService {
 		Customer customer = new Customer(id, name, email, mobile, address);
 		
 		customerRepo.addCustomer(customer);
+		customerRepo.saveCustomers();
 		
 		return customer;
 	}
@@ -86,6 +87,7 @@ public class CustomerService {
 	    }
 	    
 	    customer.setAddress(address);
+	    customerRepo.saveCustomers();
 	}
 	
 	

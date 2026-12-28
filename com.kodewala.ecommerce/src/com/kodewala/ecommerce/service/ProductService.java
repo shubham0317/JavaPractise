@@ -20,6 +20,7 @@ public class ProductService {
 			throw new IllegalArgumentException("Product can't be null");
 		}
 		 productRepository.addProduct(product);
+		 productRepository.saveProducts();
 	}
 	
 	public List<Product> getAllProducts() {
@@ -88,6 +89,7 @@ public class ProductService {
 		}
        
 	    product.setPrice(price);
+	    productRepository.saveProducts();
 	}
 	
 	public void updateProductQuantity(int id,int quantity) {
@@ -97,5 +99,9 @@ public class ProductService {
 		    	throw new ProductNotFoundException("Product not found with id: " + id);
 		 }
 		 product.setQuantity(quantity);
+		 productRepository.saveProducts();
 	}
+	
+	
+	
 }

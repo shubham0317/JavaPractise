@@ -23,12 +23,13 @@ public class OrderService {
 	private final CustomerRepository customerRepo;
 	private final ProductRepository productRepo;
 	private final OrderRepository orderRepo;
-	private int nextOrderId = 1001;
+	private int nextOrderId;
 
 	public OrderService(CustomerRepository customerRepo, ProductRepository productRepo, OrderRepository orderRepo) {
 		this.customerRepo = customerRepo;
 		this.productRepo = productRepo;
 		this.orderRepo = orderRepo;
+		this.nextOrderId = orderRepo.getNextOrderId();
 	}
 
 	
@@ -110,7 +111,7 @@ public class OrderService {
 		 */
 		
 		orderRepo.addOrder(order);
-				
+		
 
 		
 		/*
@@ -129,6 +130,9 @@ public class OrderService {
 		//At last clear the cart and return the order object
         
 		cart.clearCart();
+		productRepo.saveProducts();
+		customerRepo.saveCustomers();
+		orderRepo.saveOrders();
 		
 		return order;
 	}
@@ -259,6 +263,8 @@ public class OrderService {
 		}
 		
 		orderPlaced.setOrderStatus(OrderStatus.CANCELLED);
+		productRepo.saveProducts();
+		orderRepo.saveOrders();
 		
 	}
 	
@@ -303,7 +309,7 @@ public class OrderService {
 		        );
 		 }
 		
-		
+		orderRepo.saveOrders();
 	}
 	
 	/*

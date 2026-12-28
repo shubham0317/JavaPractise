@@ -2,20 +2,20 @@
 
 package com.kodewala.ecommerce.main;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 import com.kodewala.ecommerce.repository.CustomerRepository;
 import com.kodewala.ecommerce.repository.OrderRepository;
 import com.kodewala.ecommerce.repository.ProductRepository;
-
-import com.kodewala.ecommerce.service.CustomerService;
-import com.kodewala.ecommerce.service.ProductService;
 import com.kodewala.ecommerce.service.CartService;
+import com.kodewala.ecommerce.service.CustomerService;
 import com.kodewala.ecommerce.service.OrderService;
+import com.kodewala.ecommerce.service.ProductService;
 
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException, ClassNotFoundException {
 
         // 1. Input setup
         Scanner sc = new Scanner(System.in);
@@ -25,6 +25,10 @@ public class Main {
         CustomerRepository customerRepository = new CustomerRepository();
         ProductRepository productRepository = new ProductRepository();
         OrderRepository orderRepository = new OrderRepository();
+        
+        productRepository.loadProducts();
+        customerRepository.loadCustomers();
+        orderRepository.loadOrders();
 
         // 3. Service setup
         CustomerService customerService =
@@ -68,5 +72,7 @@ public class Main {
 
         // 6. Start application
         application.start();
+        
+        
     }
 }

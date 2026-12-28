@@ -25,5 +25,7 @@ public class Question {
 		
 		Optional<Integer> secondHigest = salaries.stream().distinct().sorted(Comparator.reverseOrder()).skip(1).findFirst();
 		System.out.println("Second Highest Salary: " +secondHigest.orElse(0));
+		
+		
 	}
 }

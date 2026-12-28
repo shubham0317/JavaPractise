@@ -1,11 +1,14 @@
 
 package com.kodewala.ecommerce.model;
 
+import java.io.Serializable;
+
 import com.kodewala.ecommerce.exception.InvalidQuantityException;
 
-public class CartItem {
+public class CartItem implements Serializable {
 
-    private final int productId;
+    private static final long serialVersionUID = 1L;
+	private final int productId;
     private final String productName;
     private final double price;
     private int quantity;

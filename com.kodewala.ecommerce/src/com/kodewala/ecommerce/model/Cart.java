@@ -1,15 +1,16 @@
 package com.kodewala.ecommerce.model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 import com.kodewala.ecommerce.exception.CartItemNotFoundException;
 
-public class Cart {
+public class Cart implements Serializable{
 
+	private static final long serialVersionUID = 1L;
 	private final Map<Integer, CartItem> cartItems = new LinkedHashMap<>();
 	
 	public void addItem(CartItem cartItem) {

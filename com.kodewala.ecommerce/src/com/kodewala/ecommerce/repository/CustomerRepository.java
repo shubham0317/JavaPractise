@@ -1,15 +1,19 @@
 package com.kodewala.ecommerce.repository;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import com.kodewala.ecommerce.exception.CustomerAlreadyExistsException;
-import com.kodewala.ecommerce.exception.CustomerNotFoundException;
 import com.kodewala.ecommerce.model.Customer;
+import com.kodewala.ecommerce.util.SerializationUtil;
 
 public class CustomerRepository {
+	
+	 private static final String FILE_PATH = "data/customers.dat";
 
 	private final Map<Integer,Customer> customers =  new HashMap<>();
 	
@@ -84,6 +88,46 @@ public class CustomerRepository {
 		}
 		return false;
 	}
+    
+    public void saveCustomers() {
+        try {
+            File directory = new File("data");
+
+            if (!directory.exists()) {
+                directory.mkdirs();
+            }
+
+            SerializationUtil.saveObject(customers, FILE_PATH);
+
+        } catch (IOException e) {
+            throw new RuntimeException("Unable to save customers!", e);
+        }
+    }
+    
+    @SuppressWarnings("unchecked")
+    public void loadCustomers() {
+
+        File file = new File(FILE_PATH);
+
+        if (!file.exists()) {
+            return;
+        }
+
+        try {
+            Map<Integer, Customer> savedCustomers =
+                    (Map<Integer, Customer>) SerializationUtil.readObject(FILE_PATH);
+
+            if (savedCustomers == null) {
+                throw new IOException("Saved customer data is empty!");
+            }
+
+            customers.clear();
+            customers.putAll(savedCustomers);
+
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException("Unable to load customers!", e);
+        }
+    }
 	
 	
 	

@@ -1,6 +1,7 @@
 
 package com.kodewala.ecommerce.main;
 
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import com.kodewala.ecommerce.enums.OrderStatus;
@@ -400,12 +401,15 @@ public class AdminMenu {
     // Helper method to display order
     private void printOrder(Order order) {
 
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("dd-MM-yyyy hh:mm a");
+
         System.out.println("--------------------------------");
         System.out.println("Order ID    : " + order.getOrderId());
         System.out.println("Customer ID : " + order.getCustomerId());
         System.out.println("Total       : " + order.getTotalAmount());
         System.out.println("Status      : " + order.getOrderStatus());
-        System.out.println("Order Date  : " + order.getOrderDate());
+        System.out.println("Order Date  : " + order.getOrderDate().format(formatter));
         System.out.println("--------------------------------");
     }
 }

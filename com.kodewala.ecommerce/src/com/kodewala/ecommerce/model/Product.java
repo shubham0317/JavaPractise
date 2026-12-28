@@ -1,9 +1,12 @@
 package com.kodewala.ecommerce.model;
 
+import java.io.Serializable;
+
 import com.kodewala.ecommerce.exception.InvalidQuantityException;
 
-public class Product {
+public class Product implements Serializable{
 
+	private static final long serialVersionUID = 1L;
 	private final int productId;
 	private String productName;
 	private String category;
